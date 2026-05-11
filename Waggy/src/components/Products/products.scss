@@ -1,0 +1,98 @@
+@import './../../styles/mixins.scss';
+
+.products {
+	color: #41403E;
+	padding: 5%;
+
+	&__top {
+		@include flex(center, center, nowrap);
+		gap: 5%;
+
+		&-filter {
+			display: flex;
+			gap: 25px;
+
+			.filter-item {
+				cursor: pointer;
+				font-size: 14px;
+				font-weight: 500;
+				color: #888; // Цвет неактивных элементов
+				text-transform: uppercase;
+				padding-bottom: 4px;
+				transition: all 0.3s ease;
+				border-bottom: 2px solid transparent; // Невидимая линия по умолчанию
+
+				&:hover {
+					color: #41403E;
+				}
+
+				&.active {
+					color: #41403E; // Цвет активного текста
+					border-bottom: 2px solid #DEAD6F; // То самое подчеркивание
+				}
+			}
+		}
+
+		&-btn {
+			@include btn(15px)
+		}
+
+		&-btn:hover {
+			background: #DEAD6F;
+			color: #363634;
+		}
+
+	}
+
+	&__catalog {
+		display: grid;
+		grid-template-columns: repeat(4, 1fr);
+
+		gap: 3%;
+		margin: 2% 5%;
+
+		&-card {
+			background-color: #EEEBE5;
+			border-radius: 15px;
+			padding: 1rem;
+
+
+
+			.card-img {
+				height: 50%;
+			}
+
+			.card-info {
+				@include flex(start, start, nowrap);
+				flex-direction: column;
+				gap: 15px;
+
+				.card-rating {
+					@include flex(flex-start, center, nowrap)
+				}
+			}
+
+			.card-price {
+				color: #DEAD6F;
+			}
+		}
+	}
+}
+
+
+
+.btn-Add,
+.btn-like {
+	@include btn(10px);
+	margin-right: 10px;
+}
+
+.btn-Add:hover {
+	background: #DEAD6F;
+	color: #363634;
+}
+
+.btn-like:hover {
+	background: #DEAD6F;
+	color: #363634;
+}

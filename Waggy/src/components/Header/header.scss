@@ -1,0 +1,103 @@
+@import './../../styles/mixins.scss';
+
+$accent-color: #DEAD6F;
+$text-dark: #41403E;
+$text-light: #908F8D;
+
+.header {
+  width: 100%;
+  color: $text-dark;
+
+  &__top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px 5%;
+    max-width: 1400px;
+    margin: 0 auto;
+
+    &-logo img {
+      height: 50px;
+    }
+
+    &-search {
+      flex: 0 1 400px;
+      position: relative;
+
+      input {
+        width: 100%;
+        padding: 10px 15px;
+        border: 1px solid #EDEDED;
+        border-radius: 4px;
+        background-color: #F9F9F9;
+        color: $text-light;
+        outline: none;
+      }
+    }
+
+    &-contacts {
+        text-align: right;
+        .contacts-title {
+            font-size: 12px;
+            color: $text-light;
+            margin: 0;
+            text-transform: capitalize;
+        }
+        .contacts-text {
+            font-size: 16px;
+            font-weight: 500;
+            margin: 0;
+        }
+    }
+  }
+
+  &__bottom {
+    border-top: 1px solid #EDEDED;
+    border-bottom: 1px solid #EDEDED;
+    padding: 15px 5%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    max-width: 1400px;
+    margin: 0 auto;
+
+    &-nav {
+      display: flex;
+      gap: 40px;
+      flex: 1;
+      justify-content: center; // Ссылки по центру как на макете
+    }
+
+    &-icons {
+      display: flex;
+      gap: 25px;
+      align-items: center;
+
+      a {
+        color: $text-dark;
+        font-size: 20px;
+        transition: 0.3s;
+        &:hover { color: $accent-color; }
+      }
+    }
+  }
+}
+
+.cart__wrapper {
+  position: relative;
+  &-count {
+    position: absolute;
+    top: -10px;
+    right: -12px;
+    background: $accent-color;
+    color: white;
+    font-size: 10px;
+    width: 18px;
+    height: 18px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 2px solid white;
+  }
+}
